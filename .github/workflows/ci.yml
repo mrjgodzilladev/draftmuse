@@ -55,6 +55,8 @@ jobs:
         run: npx vitest run
       - name: Production build
         run: npm run build
+      - name: Production guard smoke test (lab routes must be 404)
+        run: npm run guard:production
       - name: Migrate disposable database
         run: npm run db:migrate
       - name: Synthetic fixtures
