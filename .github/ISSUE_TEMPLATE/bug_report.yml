@@ -1,0 +1,37 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security vulnerabilities here. See SECURITY.md for private reporting.
+        Use synthetic data only: never paste real client data, credentials or personal information.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Actual behaviour, with the smallest reproduction you can find.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version
+      placeholder: e.g. main @ 385ab69
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [UI, Domain rules, Database/PostgreSQL, Authorization, Internationalization, Build/CI, Other]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots (synthetic data only)
+      render: text
