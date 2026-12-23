@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Least privilege: the workflow only reads the repository.
+permissions:
+  contents: read
+
+jobs:
+  draftmuse-app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: dm_admin
+          POSTGRES_PASSWORD: ci-synthetic
+          POSTGRES_DB: draftmuse_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dm_admin"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DM_ENV: test
+      DM_PGHOST: 127.0.0.1
+      DM_PGPORT: 5432
+      DM_PGUSER: dm_admin
+      DM_PGPASSWORD: ci-synthetic
+      DM_DATABASE: draftmuse_ci
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install (clean, lockfile)
+        run: npm ci
+      - name: Generate Paraglide artifacts
+        run: npm run generate:paraglide
+      - name: Static check
+        run: npm run check
+      - name: Catalog consistency
+        run: npm run check:catalogs
+      - name: Unit tests
+        run: npx vitest run
+      - name: Production build
+        run: npm run build
+      - name: Migrate disposable database
+        run: npm run db:migrate
+      - name: Synthetic fixtures
+        run: npm run db:seed
+      - name: PostgreSQL integration tests
+        run: npm run test:integration
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: E2E Chromium (axe, keyboard, responsive, i18n)
+        run: npx playwright test --reporter=list
+      - name: Dependency audit
+        run: npm audit --omit=dev
+      - name: Secret scan
+        run: npm run audit:secrets
+      - name: Paraglide drift guard
+        run: node scripts/check-paraglide-drift.mjs

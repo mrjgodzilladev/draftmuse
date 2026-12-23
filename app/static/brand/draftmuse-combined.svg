@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 96" role="img" aria-labelledby="dm-combined-title">
+  <title id="dm-combined-title">Draftmuse</title>
+  <rect width="80" height="80" y="8" rx="20" fill="#b9a0ff"/>
+  <path d="M20 62V30l13 15 6-9 6 9 13-15v32" fill="none" stroke="#1a1226" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="60" cy="22" r="4.5" fill="#1a1226"/>
+  <text x="104" y="66" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="700" letter-spacing="-2.2" fill="#f0ecf7">draft<tspan fill="#b9a0ff">muse</tspan></text>
+</svg>

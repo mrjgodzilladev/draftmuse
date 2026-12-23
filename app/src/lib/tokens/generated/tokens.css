@@ -1,0 +1,136 @@
+/* GENERATED from tokens.json by scripts/build-tokens.mjs. Do not edit by hand. */
+:root {
+  --dm-primitive-color-ink-950: #121016; /* D1 d1/theme.css --bg */
+  --dm-primitive-color-ink-900: #1a171f; /* D1 d1/theme.css --surface */
+  --dm-primitive-color-ink-800: #221e29; /* D1 d1/theme.css --surface-2 */
+  --dm-primitive-color-ink-700: #332c3e; /* D1 d1/theme.css --border */
+  --dm-primitive-color-paper-50: #f0ecf7; /* D1 d1/theme.css --text */
+  --dm-primitive-color-paper-400: #a99fb8; /* D1 d1/theme.css --muted */
+  --dm-primitive-color-violet-300: #b9a0ff; /* D1 d1/theme.css --accent */
+  --dm-primitive-color-violet-950: #1a1226; /* D1 d1/theme.css --accent-contrast */
+  --dm-primitive-color-red-300: #f87171; /* D1 shared/base.css --danger */
+  --dm-primitive-color-green-300: #4ade80; /* D1 shared/base.css --success */
+  --dm-primitive-color-amber-300: #fbbf24; /* D1 shared/base.css --warning */
+  --dm-primitive-font-sans: system-ui, -apple-system, "Segoe UI", sans-serif; /* D1 shared/base.css --font-body */
+  --dm-primitive-font-display: "Inter", "Segoe UI", system-ui, sans-serif; /* D1 d1/theme.css --font-heading */
+  --dm-primitive-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace; /* D1 shared/base.css .mono */
+  --dm-primitive-size-0: 0; /* CSS reset */
+  --dm-primitive-size-1: 0.25rem; /* extension: 4px scale derived from D1 rhythm */
+  --dm-primitive-size-2: 0.5rem; /* D1 shared/base.css */
+  --dm-primitive-size-3: 0.75rem; /* D1 shared/base.css */
+  --dm-primitive-size-4: 1rem; /* D1 shared/base.css --space */
+  --dm-primitive-size-5: 1.25rem; /* extension */
+  --dm-primitive-size-6: 1.5rem; /* D1 shared/base.css */
+  --dm-primitive-size-7: 2rem; /* extension */
+  --dm-primitive-size-8: 3rem; /* D1 shared/base.css main padding */
+  --dm-primitive-radius-focus: 4px; /* D1 shared/base.css :focus-visible */
+  --dm-primitive-radius-button: 9px; /* D1 d1/theme.css .btn */
+  --dm-primitive-radius-card-item: 10px; /* D1 d1/theme.css .commission-card */
+  --dm-primitive-radius-brand: 11px; /* D1 d1/theme.css .brand-mark */
+  --dm-primitive-radius-base: 12px; /* D1 d1/theme.css --radius */
+  --dm-primitive-radius-card: 14px; /* D1 d1/theme.css .card */
+  --dm-primitive-radius-full: 999px; /* D1 shared/base.css .badge */
+  --dm-primitive-duration-instant: 0ms; /* D1 has no explicit transitions */
+  --dm-primitive-duration-fast: 120ms; /* CD-GOV-003 extension for drawer/toast feedback */
+  --dm-primitive-duration-normal: 180ms; /* CD-GOV-003 extension */
+  --dm-primitive-easing-out: cubic-bezier(0.2, 0.8, 0.2, 1); /* CD-GOV-003 extension */
+  --dm-semantic-bg: var(--dm-primitive-color-ink-950); /* D1 --bg */
+  --dm-semantic-surface: var(--dm-primitive-color-ink-900); /* D1 --surface */
+  --dm-semantic-surface-raised: var(--dm-primitive-color-ink-800); /* D1 --surface-2 */
+  --dm-semantic-text: var(--dm-primitive-color-paper-50); /* D1 --text */
+  --dm-semantic-text-muted: var(--dm-primitive-color-paper-400); /* D1 --muted */
+  --dm-semantic-border: var(--dm-primitive-color-ink-700); /* D1 --border */
+  --dm-semantic-accent: var(--dm-primitive-color-violet-300); /* D1 --accent */
+  --dm-semantic-accent-contrast: var(--dm-primitive-color-violet-950); /* D1 --accent-contrast */
+  --dm-semantic-danger: var(--dm-primitive-color-red-300); /* D1 --danger */
+  --dm-semantic-success: var(--dm-primitive-color-green-300); /* D1 --success */
+  --dm-semantic-warning: var(--dm-primitive-color-amber-300); /* D1 --warning */
+  --dm-semantic-info: var(--dm-primitive-color-violet-300); /* extension: no separate info hue in D1; reuse accent */
+  --dm-semantic-focus: var(--dm-primitive-color-violet-300); /* D1 :focus-visible */
+  --dm-semantic-disabled-opacity: 0.5; /* D1 shared/base.css .btn:disabled */
+  --dm-semantic-selected-bg: var(--dm-primitive-color-violet-300); /* D1 nav aria-current */
+  --dm-semantic-selected-text: var(--dm-primitive-color-violet-950); /* D1 nav aria-current */
+  --dm-semantic-overlay: rgb(0 0 0 / 0.55); /* D1 shared/base.css dialog::backdrop */
+  --dm-semantic-font-body: var(--dm-primitive-font-sans); /* D1 */
+  --dm-semantic-font-heading: var(--dm-primitive-font-display); /* D1 */
+  --dm-semantic-font-mono: var(--dm-primitive-font-mono); /* D1 */
+  --dm-semantic-text-xs: 0.75rem; /* D1 .small-ish */
+  --dm-semantic-text-sm: 0.82rem; /* D1 shared/base.css .small */
+  --dm-semantic-text-base: 0.9375rem; /* D1 body 15px */
+  --dm-semantic-text-md: 1rem; /* D1 h3 */
+  --dm-semantic-text-lg: 1.15rem; /* D1 h2 */
+  --dm-semantic-text-xl: clamp(1.5rem, 3vw, 2rem); /* D1 h1 */
+  --dm-semantic-text-kpi: 1.55rem; /* D1 .kpi .value */
+  --dm-semantic-weight-medium: 550; /* D1 .btn */
+  --dm-semantic-weight-semibold: 650; /* D1 headings */
+  --dm-semantic-weight-bold: 750; /* D1 .kpi .value */
+  --dm-semantic-leading-tight: 1.2; /* D1 headings */
+  --dm-semantic-leading-normal: 1.5; /* D1 body */
+  --dm-semantic-tracking-tight: -0.025em; /* D1 h1 */
+  --dm-semantic-tracking-snug: -0.01em; /* D1 h2/brand */
+  --dm-semantic-space-1: var(--dm-primitive-size-1); /* scale */
+  --dm-semantic-space-2: var(--dm-primitive-size-2); /* D1 */
+  --dm-semantic-space-3: var(--dm-primitive-size-3); /* D1 */
+  --dm-semantic-space-4: var(--dm-primitive-size-4); /* D1 */
+  --dm-semantic-space-5: var(--dm-primitive-size-5); /* extension */
+  --dm-semantic-space-6: var(--dm-primitive-size-6); /* D1 */
+  --dm-semantic-space-7: var(--dm-primitive-size-7); /* extension */
+  --dm-semantic-space-8: var(--dm-primitive-size-8); /* D1 */
+  --dm-semantic-page-max: 1180px; /* D1 .wrap */
+  --dm-semantic-page-gutter: 2rem; /* D1 .wrap width calc */
+  --dm-semantic-page-gutter-mobile: 1.2rem; /* D1 @media 560px */
+  --dm-semantic-radius-sm: var(--dm-primitive-radius-button); /* D1 button */
+  --dm-semantic-radius-md: var(--dm-primitive-radius-card-item); /* D1 commission card */
+  --dm-semantic-radius-lg: var(--dm-primitive-radius-base); /* D1 default */
+  --dm-semantic-radius-xl: var(--dm-primitive-radius-card); /* D1 card */
+  --dm-semantic-radius-full: var(--dm-primitive-radius-full); /* D1 pill */
+  --dm-semantic-border-width: 1px; /* D1 borders */
+  --dm-semantic-shadow-card: 0 10px 30px rgb(0 0 0 / 0.28); /* D1 d1/theme.css --shadow */
+  --dm-semantic-motion-fast: var(--dm-primitive-duration-fast); /* extension */
+  --dm-semantic-motion-normal: var(--dm-primitive-duration-normal); /* extension */
+  --dm-semantic-ease-out: var(--dm-primitive-easing-out); /* extension */
+  --dm-semantic-breakpoint-md: 900px; /* D1 @media 900px */
+  --dm-semantic-breakpoint-sm: 560px; /* D1 @media 560px */
+  --dm-semantic-z-sticky: 20; /* CD-GOV-003B layer scale */
+  --dm-semantic-z-overlay: 40; /* CD-GOV-003B layer scale */
+  --dm-semantic-z-modal: 50; /* CD-GOV-003B layer scale */
+  --dm-semantic-z-toast: 60; /* CD-GOV-003B layer scale */
+  --dm-semantic-z-command: 100; /* CD-GOV-003B layer scale */
+  --dm-semantic-duration-fast: 120ms; /* CD-GOV-003B motion language */
+  --dm-semantic-duration-base: 180ms; /* CD-GOV-003B motion language */
+  --dm-semantic-duration-slow: 260ms; /* CD-GOV-003B motion language */
+  --dm-semantic-easing-standard: cubic-bezier(0.2, 0.8, 0.2, 1); /* CD-GOV-003B motion language */
+  --dm-semantic-easing-exit: cubic-bezier(0.4, 0, 1, 1); /* CD-GOV-003B motion language */
+  --dm-semantic-elevation-0: none; /* CD-GOV-003B elevation */
+  --dm-semantic-elevation-1: 0 1px 2px rgb(0 0 0 / 0.25); /* CD-GOV-003B elevation */
+  --dm-semantic-elevation-2: 0 6px 18px rgb(0 0 0 / 0.28); /* CD-GOV-003B elevation */
+  --dm-semantic-elevation-3: 0 20px 50px rgb(0 0 0 / 0.40); /* CD-GOV-003B elevation */
+  --dm-semantic-state-hover: rgb(255 255 255 / 0.04); /* CD-GOV-003B interaction states */
+  --dm-semantic-state-selected: rgb(185 160 255 / 0.14); /* CD-GOV-003B interaction states */
+  --dm-semantic-density-row: 36px; /* CD-GOV-003B density */
+  --dm-semantic-density-row-compact: 29px; /* CD-GOV-003B density */
+  --dm-semantic-density-control: 40px; /* CD-GOV-003B density */
+  --dm-semantic-density-control-compact: 32px; /* CD-GOV-003B density */
+  --dm-component-button-radius: var(--dm-semantic-radius-sm); /* D1 .btn */
+  --dm-component-button-min-height: 40px; /* D1 .btn */
+  --dm-component-button-padding-x: 0.8rem; /* D1 .btn */
+  --dm-component-badge-radius: var(--dm-semantic-radius-full); /* D1 .badge */
+  --dm-component-card-radius: var(--dm-semantic-radius-xl); /* D1 .card */
+  --dm-component-card-padding: var(--dm-semantic-space-4); /* D1 .card */
+  --dm-component-input-radius: 7px; /* D1 shared/base.css .field input */
+  --dm-component-input-min-height: 40px; /* D1 .field input */
+  --dm-component-focus-width: 3px; /* D1 :focus-visible */
+  --dm-component-focus-offset: 2px; /* D1 :focus-visible */
+  --dm-component-sidebar-width: 248px; /* CD-GOV-003 extension for app shell */
+  --dm-component-topbar-height: 64px; /* CD-GOV-003 extension */
+  --dm-component-drawer-width: min(420px, 92vw); /* CD-GOV-003 extension */
+  --dm-component-toast-max-width: min(420px, calc(100vw - 2rem)); /* D1 .toast */
+  --dm-component-command-radius: var(--dm-semantic-radius-lg); /* CD-GOV-003B command palette */
+  --dm-component-command-width: 600px; /* CD-GOV-003B command palette */
+  --dm-component-table-row-height: var(--dm-semantic-density-row); /* CD-GOV-003B data table */
+  --dm-component-table-row-height-compact: var(--dm-semantic-density-row-compact); /* CD-GOV-003B data table */
+  --dm-component-sidebar-group-gap: var(--dm-semantic-space-2); /* CD-GOV-003B navigation */
+  --dm-component-card-header-gap: var(--dm-semantic-space-2); /* CD-GOV-003B card anatomy */
+  --dm-component-dialog-radius: var(--dm-semantic-radius-xl); /* CD-GOV-003B overlays */
+  --dm-component-drawer-radius: var(--dm-semantic-radius-xl); /* CD-GOV-003B overlays */
+}

@@ -1,0 +1,2 @@
+DROP INDEX "app"."slot_reservations_request_id_uq";--> statement-breakpoint
+CREATE UNIQUE INDEX "slot_reservations_pool_request_uq" ON "app"."slot_reservations" USING btree ("capacity_pool_id","request_id");

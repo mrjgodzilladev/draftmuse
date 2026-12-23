@@ -1,0 +1,120 @@
+/*
+ * CD-GOV-003B · candidate design directions.
+ * Same D1 base, same functionality. Each direction changes density, hierarchy,
+ * surface language and component anatomy - not just colors.
+ * Selectors are intentionally more specific than Svelte scoped styles so the
+ * direction wins without !important.
+ */
+
+/* ---------------------------------------------------------------- shared refinements */
+.brand .mark, .logo { transition: opacity var(--dm-semantic-duration-fast) var(--dm-semantic-easing-standard); }
+.btn, .card, .commission-card, aside a, .badge, th, td {
+	transition: background-color var(--dm-semantic-duration-fast) var(--dm-semantic-easing-standard), border-color var(--dm-semantic-duration-fast) var(--dm-semantic-easing-standard),
+		color var(--dm-semantic-duration-fast) var(--dm-semantic-easing-standard), transform var(--dm-semantic-duration-fast) var(--dm-semantic-easing-standard), box-shadow var(--dm-semantic-duration-fast) var(--dm-semantic-easing-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+	.btn, .card, .commission-card, aside a, .badge, th, td { transition: none; }
+}
+.nav-group + .nav-group { margin-top: 0.55rem; }
+.group-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--dm-semantic-text-muted); margin: 0.45rem 0.5rem 0.1rem; font-weight: 600; }
+.crumbs { display: flex; gap: 0.35rem; align-items: center; font-size: 12px; color: var(--dm-semantic-text-muted); min-width: 0; }
+.crumbs a { color: inherit; text-decoration: none; }
+.crumbs a:hover { color: var(--dm-semantic-text); }
+.crumbs span.sep { opacity: 0.5; }
+.cmd-trigger { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 30px; background: var(--dm-semantic-surface-raised); border: 1px solid var(--dm-semantic-border); color: var(--dm-semantic-text-muted); border-radius: 7px; padding: 0 0.55rem; font-size: 12px; cursor: pointer; }
+.cmd-trigger:hover { color: var(--dm-semantic-text); border-color: var(--dm-semantic-accent); }
+.cmd-trigger kbd { font-family: var(--dm-semantic-font-mono); font-size: 10px; border: 1px solid var(--dm-semantic-border); border-radius: 4px; padding: 0 0.25rem; }
+.variant-pill { display: inline-flex; gap: 0.3rem; align-items: center; border: 1px solid var(--dm-semantic-border); border-radius: 999px; padding: 0.05rem 0.45rem; font-size: 10px; color: var(--dm-semantic-text-muted); }
+.variant-pill b { color: var(--dm-semantic-accent); }
+
+/* ---------------------------------------------------------------- E1 · Precision Workspace */
+[data-variant="e1"] .side { width: 224px; background: var(--dm-semantic-bg); }
+[data-variant="e1"] .side .inner { padding: 0.9rem 0.6rem; gap: 0.8rem; }
+[data-variant="e1"] aside nav a { min-height: 28px; padding: 0.2rem 0.45rem; font-size: 12.5px; border-radius: 5px; gap: 0.45rem; }
+[data-variant="e1"] aside nav a:hover { background: var(--dm-semantic-surface); }
+[data-variant="e1"] aside nav a[aria-current="page"] { background: transparent; color: var(--dm-semantic-text); box-shadow: inset 2px 0 0 var(--dm-semantic-accent); font-weight: 550; }
+[data-variant="e1"] .top { background: var(--dm-semantic-bg); }
+[data-variant="e1"] .content { padding: 1.3rem 1.1rem 3rem; max-width: 1600px; font-size: 13.5px; }
+[data-variant="e1"] .content h1 { font-size: 1.45rem; letter-spacing: -0.02em; }
+[data-variant="e1"] .content header.head { align-items: center; margin-bottom: 0.8rem; }
+[data-variant="e1"] .content header.head h1 { font-size: 1.3rem; }
+[data-variant="e1"] .content .card { border-radius: 6px; box-shadow: var(--dm-semantic-elevation-0); padding: 0.7rem 0.8rem; }
+[data-variant="e1"] .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--dm-semantic-border); border-radius: 6px; overflow: hidden; }
+[data-variant="e1"] .kpis .card { border: 0; border-right: 1px solid var(--dm-semantic-border); border-radius: 0; margin: 0; box-shadow: none; }
+[data-variant="e1"] .kpis .card:last-child { border-right: 0; }
+[data-variant="e1"] .kpi { font-size: 1.35rem; }
+[data-variant="e1"] .kpis .label { font-size: 10px; letter-spacing: 0.08em; }
+[data-variant="e1"] th { font-size: 10.5px; letter-spacing: 0.08em; }
+[data-variant="e1"] th, [data-variant="e1"] td { padding: 0.32rem 0.4rem; }
+[data-variant="e1"] td { height: var(--dm-component-table-row-height-compact); }
+[data-variant="e1"] .btn { min-height: 30px; font-size: 12.5px; border-radius: 5px; padding: 0.2rem 0.55rem; }
+[data-variant="e1"] .btn.primary { background: var(--dm-semantic-text); color: var(--dm-semantic-bg); border-color: transparent; }
+[data-variant="e1"] input, [data-variant="e1"] select, [data-variant="e1"] textarea { min-height: 34px; font-size: 13px; }
+[data-variant="e1"] .cmd-trigger { min-height: 26px; }
+[data-variant="e1"] .board { gap: 0.45rem; }
+[data-variant="e1"] .column { background: var(--dm-semantic-bg); border-radius: 6px; padding: 0.5rem; }
+[data-variant="e1"] .commission-card { border-radius: 5px; padding: 0.5rem; }
+[data-variant="e1"] .commission-card h3 { font-size: 12.5px; }
+[data-variant="e1"] .portal main { width: min(720px, 100%); gap: 0.7rem; }
+[data-variant="e1"] .portal .card { border-radius: 6px; padding: 0.8rem; }
+[data-variant="e1"] .portal h1 { font-size: 1.5rem; }
+
+/* ---------------------------------------------------------------- E2 · Creative Atelier */
+[data-variant="e2"] .side { width: 276px; background: transparent; }
+[data-variant="e2"] .side .inner { padding: 1.6rem 1.2rem; gap: 1.4rem; }
+[data-variant="e2"] .brand { font-size: 1.05rem; }
+[data-variant="e2"] aside nav a { min-height: 40px; font-size: 14.5px; padding: 0.5rem 0.7rem; border-radius: 10px; }
+[data-variant="e2"] aside nav a[aria-current="page"] { background: color-mix(in srgb, var(--dm-semantic-accent) 14%, transparent); color: var(--dm-semantic-accent); font-weight: 600; }
+[data-variant="e2"] .group-label { display: none; }
+[data-variant="e2"] .top { background: transparent; }
+[data-variant="e2"] .top .title { display: none; }
+[data-variant="e2"] .content { padding: 2.4rem 2.2rem 4rem; max-width: 1240px; font-size: 15.5px; line-height: 1.6; }
+[data-variant="e2"] .content h1 { font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 600; letter-spacing: -0.035em; }
+[data-variant="e2"] .content header.head { display: block; padding-bottom: 1.2rem; border-bottom: 1px solid var(--dm-semantic-border); }
+[data-variant="e2"] .content header.head h1 { margin-bottom: 0.5rem; }
+[data-variant="e2"] .content header.head .actions { margin-top: 1rem; }
+[data-variant="e2"] .content .card { border-radius: 18px; padding: 1.4rem; box-shadow: var(--dm-semantic-elevation-3); border-color: color-mix(in srgb, var(--dm-semantic-border) 70%, transparent); }
+[data-variant="e2"] .kpis .card { background: transparent; border: 0; box-shadow: none; padding-left: 0; }
+[data-variant="e2"] .kpi { font-size: 2.1rem; }
+[data-variant="e2"] th { text-transform: none; font-size: 11px; letter-spacing: 0.02em; }
+[data-variant="e2"] th, [data-variant="e2"] td { padding: 0.7rem 0.5rem; }
+[data-variant="e2"] .btn { border-radius: 999px; padding: 0.45rem 0.9rem; }
+[data-variant="e2"] input, [data-variant="e2"] select, [data-variant="e2"] textarea { min-height: 44px; font-size: 15px; border-radius: 10px; }
+[data-variant="e2"] .board { gap: 1.2rem; }
+[data-variant="e2"] .column { background: color-mix(in srgb, var(--dm-semantic-surface) 70%, transparent); border-radius: 14px; padding: 0.9rem; }
+[data-variant="e2"] .commission-card { border-radius: 12px; padding: 0.8rem; }
+[data-variant="e2"] .portal main { width: min(820px, 100%); gap: 1.6rem; }
+[data-variant="e2"] .portal h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; }
+[data-variant="e2"] .portal .card { border-radius: 20px; padding: 1.6rem; }
+
+/* ---------------------------------------------------------------- E3 · Draftmuse Signature */
+[data-variant="e3"] .side { width: 248px; }
+[data-variant="e3"] .side .inner { padding: 1.1rem 0.8rem; }
+[data-variant="e3"] aside nav a { min-height: 32px; font-size: 12.8px; border-radius: 7px; }
+[data-variant="e3"] aside nav a[aria-current="page"] { background: color-mix(in srgb, var(--dm-semantic-accent) 18%, transparent); color: var(--dm-semantic-accent); box-shadow: inset 2px 0 0 var(--dm-semantic-accent); }
+[data-variant="e3"] .content { padding: 1.7rem 1.5rem 3.5rem; max-width: 1360px; }
+[data-variant="e3"] .content h1 { font-size: 1.85rem; }
+[data-variant="e3"] .content header.head { align-items: center; }
+[data-variant="e3"] .content .card { border-radius: 12px; padding: 1rem 1.1rem; position: relative; box-shadow: var(--dm-semantic-elevation-2); }
+[data-variant="e3"] .content .card:hover { border-color: color-mix(in srgb, var(--dm-semantic-accent) 45%, var(--dm-semantic-border)); }
+[data-variant="e3"] .kpis .card { background: linear-gradient(180deg, color-mix(in srgb, var(--dm-semantic-accent) 7%, var(--dm-semantic-surface)), var(--dm-semantic-surface)); }
+[data-variant="e3"] .kpis .card::after { content: ""; position: absolute; inset: auto 1rem 0 1rem; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--dm-semantic-accent), transparent); opacity: 0.55; }
+[data-variant="e3"] .kpi { font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+[data-variant="e3"] th, [data-variant="e3"] td { padding: 0.45rem 0.4rem; }
+[data-variant="e3"] .btn { border-radius: 8px; }
+[data-variant="e3"] .btn.primary { box-shadow: 0 0 0 1px color-mix(in srgb, var(--dm-semantic-accent) 55%, transparent), 0 4px 14px color-mix(in srgb, var(--dm-semantic-accent) 22%, transparent); }
+[data-variant="e3"] .board { gap: 0.8rem; }
+[data-variant="e3"] .column { border-radius: 10px; }
+[data-variant="e3"] .commission-card { border-radius: 8px; }
+[data-variant="e3"] .commission-card:hover { transform: translateY(-1px); border-color: var(--dm-semantic-accent); }
+/* E3 adaptive density: operational routes compact, reading routes comfortable */
+[data-variant="e3"][data-route="/board"] th, [data-variant="e3"][data-route="/board"] td { padding: 0.32rem 0.4rem; }
+[data-variant="e3"][data-route="/board"] .content .card { padding: 0.8rem 0.9rem; }
+[data-variant="e3"][data-route^="/proposals"], [data-variant="e3"][data-route^="/briefings"], [data-variant="e3"][data-route^="/deliveries"] { }
+[data-variant="e3"][data-route^="/proposals"] .content .card, [data-variant="e3"][data-route^="/briefings"] .content .card { padding: 1.3rem 1.4rem; }
+[data-variant="e3"] .portal main { width: min(780px, 100%); }
+[data-variant="e3"] .portal .card { border-radius: 12px; }
+
+/* ---------------------------------------------------------------- D1 explicit (baseline kept) */
+[data-variant="d1"] .group-label { display: none; }
+[data-variant="d1"] .cmd-trigger { display: none; }

@@ -1,0 +1,30 @@
+# dependencies and builds
+node_modules/
+app/build/
+app/.svelte-kit/
+app/.vite/
+app/coverage/
+app/test-results/
+app/playwright-report/
+app/project.inlang/cache/
+
+# environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.crt
+*.kdbx
+
+# local databases and logs
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.log
+
+# OS / editor
+.DS_Store
+*.swp
