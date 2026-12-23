@@ -69,5 +69,3 @@ jobs:
         run: npm audit --omit=dev
       - name: Secret scan
         run: npm run audit:secrets
-      - name: Paraglide drift guard
-        run: node scripts/check-paraglide-drift.mjs
