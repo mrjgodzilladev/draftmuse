@@ -23,6 +23,7 @@
 		"check:catalogs": "node scripts/check-catalogs.mjs",
 		"audit:secrets": "node scripts/audit-secrets.mjs",
 		"sbom": "node scripts/generate-sbom.mjs",
+		"guard:production": "node scripts/check-production-guard.mjs",
 		"ci": "bash scripts/ci-local.sh"
 	},
 	"devDependencies": {
