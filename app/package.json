@@ -48,7 +48,7 @@
 	},
 	"dependencies": {
 		"@inlang/paraglide-js": "3.5.1",
-		"@lucide/svelte": "1.94.0",
+		"@lucide/svelte": "1.96.0",
 		"@sveltejs/adapter-node": "6.0.7",
 		"drizzle-orm": "0.45.4",
 		"pg": "8.23.1"
